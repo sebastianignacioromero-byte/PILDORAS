@@ -43,9 +43,10 @@ Opcional, respaldo técnico completo: con la Supabase CLI instalada en un comput
    4. `migracion_carga.sql`
    5. `migracion_reportes.sql`
    6. `migracion_panel.sql`
-3. Recuperar los datos: entregar los CSV de la sección 2 para generar un SQL de restauración que conserve los mismos identificadores y slugs (las direcciones de las fichas no cambian). Alternativa: volver a ejecutar la carga desde el stock (`npm run carga:sql`) con la planilla revisada; en ese caso se pierden las ediciones hechas en el panel.
-4. Crear el usuario del QF en **Authentication → Users → Add user**, marcarlo como administrador:
-   `update public.perfiles set rol = 'admin' where id = (select id from auth.users where email = '<correo>');`
+3. Crear el usuario del QF en **Authentication → Users → Add user** (con el mismo correo usado al generar la restauración).
+4. Recuperar los datos: ejecutar en orden los archivos `restaurar-1-de-N.sql` … `restaurar-N-de-N.sql`, cada uno en una consulta nueva. Se generan desde los CSV con
+   `python3 scripts/respaldo/generar_restauracion.py <carpeta con los CSV> <correo del QF> <carpeta de salida>`.
+   Conservan ids y slugs (las direcciones de las fichas no cambian), las ediciones del panel y el historial, y marcan al QF como administrador. La última parte muestra los totales para compararlos con el original.
 5. Desactivar **Allow new users to sign up** en Authentication.
 6. Copiar la **Project URL** y la **Publishable key** del proyecto nuevo.
 
